@@ -1,0 +1,30 @@
+id: sentrycare-lab-marker-check
+
+info:
+  name: SentryCare Lab Replica Marker and Missing HSTS Check
+  author: Purushothaman V (192511064)
+  severity: low
+  description: Defensive lab check verifying the SentryCare replica landing page marker and confirming whether Strict-Transport-Security is missing.
+  tags: lab,headers,sentrycare,ita1424
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "SentryCare"
+
+      - type: word
+        part: header
+        words:
+          - "Strict-Transport-Security"
+        negative: true
